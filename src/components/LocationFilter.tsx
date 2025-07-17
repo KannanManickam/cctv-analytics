@@ -37,16 +37,24 @@ const locationTypes = [
 ];
 
 const apiMap: Record<LocationType, string> = {
-  store: "https://sfs-dashboard-api-production.up.railway.app/store",
-  city: "https://sfs-dashboard-api-production.up.railway.app/city",
-  region: "https://sfs-dashboard-api-production.up.railway.app/region",
-  global: "https://sfs-dashboard-api-production.up.railway.app/global",
+  store:
+    "https://i1htficcf2.execute-api.ap-south-1.amazonaws.com/development/store",
+  city: "https://i1htficcf2.execute-api.ap-south-1.amazonaws.com/development/city",
+  region:
+    "https://i1htficcf2.execute-api.ap-south-1.amazonaws.com/development/region",
+  global:
+    "https://i1htficcf2.execute-api.ap-south-1.amazonaws.com/development/global",
 };
 
-const LocationFilter: React.FC<LocationFilterProps> = ({ onChange, className }) => {
+const LocationFilter: React.FC<LocationFilterProps> = ({
+  onChange,
+  className,
+}) => {
   const [selectedType, setSelectedType] = useState<LocationType>("store");
   const [selectedLocationId, setSelectedLocationId] = useState<string>("");
-  const [allLocations, setAllLocations] = useState<Record<LocationType, LocationOption[]>>({
+  const [allLocations, setAllLocations] = useState<
+    Record<LocationType, LocationOption[]>
+  >({
     store: [],
     city: [],
     region: [],
@@ -67,10 +75,12 @@ const LocationFilter: React.FC<LocationFilterProps> = ({ onChange, className }) 
         (Object.keys(apiMap) as LocationType[]).map(async (type) => {
           try {
             const res = await axios.get(apiMap[type]);
-            newLocations[type] = res.data.map((item: { id: string; name: string }) => ({
-              id: String(item.id),
-              name: item.name,
-            }));
+            newLocations[type] = res.data.map(
+              (item: { id: string; name: string }) => ({
+                id: String(item.id),
+                name: item.name,
+              })
+            );
           } catch (error) {
             console.error(`Error fetching ${type}:`, error);
           }
@@ -104,10 +114,17 @@ const LocationFilter: React.FC<LocationFilterProps> = ({ onChange, className }) 
   };
 
   const currentOptions = allLocations[selectedType] || [];
-  const selectedOption = currentOptions.find((opt) => opt.id === selectedLocationId);
+  const selectedOption = currentOptions.find(
+    (opt) => opt.id === selectedLocationId
+  );
 
   return (
-    <div className={cn("flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-2", className)}>
+    <div
+      className={cn(
+        "flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-2",
+        className
+      )}
+    >
       <div className="flex space-x-1">
         {locationTypes.map((type) => (
           <Button
@@ -144,7 +161,10 @@ const LocationFilter: React.FC<LocationFilterProps> = ({ onChange, className }) 
           align="start"
         >
           <Command>
-            <CommandInput placeholder={`Search ${selectedType}...`} className="h-9" />
+            <CommandInput
+              placeholder={`Search ${selectedType}...`}
+              className="h-9"
+            />
             <CommandList>
               <CommandEmpty>No results found.</CommandEmpty>
               <CommandGroup>
@@ -157,10 +177,11 @@ const LocationFilter: React.FC<LocationFilterProps> = ({ onChange, className }) 
                     style={{ backgroundColor: "white" }}
                   >
                     <span className="">{location.name}...</span>
-                    {location.id === selectedLocationId && <Check className="h-4 w-4 text-primary" />}
+                    {location.id === selectedLocationId && (
+                      <Check className="h-4 w-4 text-primary" />
+                    )}
                   </CommandItem>
                 ))}
-
               </CommandGroup>
             </CommandList>
           </Command>
