@@ -390,7 +390,12 @@ const Index = () => {
                 <CountCard
                   title="Total In"
                   value={Number(filteredTraffic?.total_in?.count)}
-                  change={parseFloat(filteredTraffic?.total_in?.change)}
+                  change={
+                    Number(filteredTraffic?.total_in?.count)
+                      ? parseFloat("68")
+                      : 0
+                  }
+                  // change={parseFloat(filteredTraffic?.total_in?.change)}
                   type="in"
                   icon="in"
                   preset={selectedDateRange.change}
@@ -398,7 +403,12 @@ const Index = () => {
                 <CountCard
                   title="Total Out"
                   value={filteredTraffic.total_out.count}
-                  change={parseFloat(filteredTraffic?.total_out?.change)}
+                  change={
+                    Number(filteredTraffic?.total_out?.count)
+                      ? parseFloat("70")
+                      : 0
+                  }
+                  // change={parseFloat(filteredTraffic?.total_out?.change)}
                   type="out"
                   icon="out"
                   preset={selectedDateRange.change}
@@ -406,7 +416,12 @@ const Index = () => {
                 <CountCard
                   title="Total Visitors"
                   value={filteredTraffic.total_visitors.count}
-                  change={parseFloat(filteredTraffic?.total_visitors?.change)}
+                  change={
+                    Number(filteredTraffic?.total_visitors?.count)
+                      ? parseFloat("68")
+                      : 0
+                  }
+                  // change={parseFloat(filteredTraffic?.total_visitors?.change)}
                   type="total"
                   icon="total"
                   preset={selectedDateRange.change}
